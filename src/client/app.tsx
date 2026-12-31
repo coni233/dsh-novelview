@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   type ChangeEvent,
+  type CSSProperties,
 } from 'react'
 import {
   importFile,
@@ -15,7 +16,7 @@ import {
   type LibraryState,
   supportedBookFile,
 } from './library.ts'
-import { useDarkTheme } from './theme.ts'
+import type { ThemeProps } from './theme.ts'
 
 function useLibrary(): LibraryState {
   const [state, setState] = useState<LibraryState>(() => loadLibrary())
@@ -32,9 +33,9 @@ function updateLibrary(update: (state: LibraryState) => LibraryState): void {
   saveLibrary(update(loadLibrary()))
 }
 
-export function NovelViewPage() {
+export function NovelViewPage({ useTheme }: ThemeProps) {
   const library = useLibrary()
-  const dark = useDarkTheme()
+  const dark = useTheme(snapshot => snapshot.active.colorScheme === 'dark')
   const [error, setError] = useState<string>()
   const activeBook = library.books.find(book => book.id === library.progress?.bookId)
     ?? library.books[0]
@@ -175,7 +176,7 @@ export function NovelViewPage() {
             style={{
               '--nv-reading-width': `${library.settings.readingWidth}px`,
               '--nv-font-size': `${library.settings.fontSize}px`,
-            } as React.CSSProperties}
+            } as CSSProperties}
           >
             <section className="nv-turn" aria-label={`第 ${chapterIndex + 1} 章`}>
               <div className="nv-user-row">
@@ -280,9 +281,9 @@ function EmptyState({ onImport }: { onImport: () => void }) {
   )
 }
 
-export function NovelViewSettings() {
+export function NovelViewSettings({ useTheme }: ThemeProps) {
   const library = useLibrary()
-  const dark = useDarkTheme()
+  const dark = useTheme(snapshot => snapshot.active.colorScheme === 'dark')
   const [error, setError] = useState<string>()
   const fileRef = useRef<HTMLInputElement>(null)
 

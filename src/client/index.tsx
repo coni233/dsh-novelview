@@ -2,7 +2,6 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { ReactNode } from 'react'
 import { NovelViewPage, NovelViewSettings } from './app.tsx'
 import { installStyles } from './styles.ts'
-import { bindTheme } from './theme.ts'
 
 export const name = 'novelview-client'
 export const inject = ['slots', 'theme']
@@ -46,7 +45,6 @@ function NovelViewIcon({ size = 16 }: { size?: number }): ReactNode {
 
 export function apply(ctx: Context): void {
   installStyles()
-  bindTheme(ctx)
 
   const slots = (ctx as unknown as { slots?: SlotRegistry }).slots
   if (slots === undefined) return

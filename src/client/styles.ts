@@ -56,6 +56,8 @@ export function installStyles(): void {
       --nv-shadow: 0 8px 28px rgb(0 0 0 / 28%);
     }
     .nv-shell {
+      display: flex;
+      flex-direction: column;
       width: 100%;
       min-height: 100%;
       box-sizing: border-box;
@@ -105,9 +107,12 @@ export function installStyles(): void {
       accent-color: var(--nv-accent);
     }
     .nv-reader {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
       width: min(100%, calc(var(--nv-reading-width, 748px) + 56px));
       margin: 0 auto;
-      padding: 52px 28px 136px;
+      padding: 52px 28px 0;
       box-sizing: border-box;
     }
     .nv-turn {
@@ -194,7 +199,7 @@ export function installStyles(): void {
       display: flex;
       justify-content: center;
       padding: 28px 28px 18px;
-      margin: 24px -28px -136px;
+      margin: auto -28px 0;
       background: linear-gradient(
         to bottom,
         transparent,
@@ -286,7 +291,7 @@ export function installStyles(): void {
       min-height: 100%;
       padding: 20px;
       border-radius: 16px;
-      background: var(--nv-bg);
+      background: transparent;
       color: var(--nv-text);
       box-sizing: border-box;
     }

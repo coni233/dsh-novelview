@@ -1,6 +1,6 @@
 {
   "name": "dsh-novelview",
-  "version": "0.2.7",
+  "version": "0.3.2",
   "description": "A local-first TXT, Markdown, and EPUB reader for DeepSeek Harness.",
   "author": "coni233",
   "repository": {
@@ -40,7 +40,7 @@
   },
   "engines": {
     "node": ">=24.9.0",
-    "dsh": ">=0.2.0-0 <0.3.0"
+    "dsh": ">=0.2.3-alpha.2 <0.5.0-0 || >=0.4.0-rc.2 <0.5.0-0"
   },
   "scripts": {
     "build": "pnpm run test && pnpm run typecheck && tsdown",
@@ -54,9 +54,11 @@
     "@deepseek-ai/cordis": ">=4.0.1 <5"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@types/react": "~18.3.1",
-    "react": "^18.2.0",
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@types/react": "~19.3",
+    "@types/react-dom": "~19.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsdown": "0.22.2",
     "typescript": "^6.0.3"
   },
